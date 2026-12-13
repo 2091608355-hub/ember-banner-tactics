@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner — Turn-Based Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="brand"><span class="banner-mark">⚑</span> EMBER BANNER</div>
+    <div id="chapter-label">Chapter I · The Ford of Ashes</div>
+    <div id="turn-label">Turn 1 · Your move</div>
+  </header>
+  <main>
+    <section id="board-wrap">
+      <canvas id="board" width="880" height="640"></canvas>
+      <div id="hint">Select a blue unit to see where it can move.</div>
+      <div id="overlay">
+        <div class="panel-card">
+          <div class="crest">⚑</div>
+          <h1>Ember Banner</h1>
+          <p class="tagline">A turn-based tactics campaign in three chapters.<br>
+          Command five heroes, use the terrain, break the Warlord's host.</p>
+          <div class="roster" id="roster"></div>
+          <div class="diff-row" role="group" aria-label="Difficulty">
+            <button data-diff="story">Story</button>
+            <button data-diff="normal" class="on">Normal</button>
+            <button data-diff="hard">Hard</button>
+          </div>
+          <button id="start-btn">Raise the banner ▸</button>
+          <p class="howto">Click a unit → click a glowing tile to move → Attack, use its
+          Ability, or Wait. Forests and hills protect you; forts heal.
+          Archers and mages strike from range, but foes counterattack up close.
+          Keys: <b>Tab</b> next unit · <b>E</b> end turn · <b>Esc</b> cancel.</p>
+        </div>
+      </div>
+    </section>
+    <aside id="side">
+      <div id="objective"></div>
+      <div id="unit-card"></div>
+      <div id="forecast"></div>
+      <div id="actions"></div>
+      <div class="side-buttons">
+        <button id="undo-btn">↩ Undo move</button>
+        <button id="end-btn">End turn ⏭</button>
+      </div>
+      <div class="side-buttons small">
+        <button id="sound-btn">🔊 Sound</button>
+        <button id="help-btn">? Help</button>
+        <button id="restart-btn">↻ Restart</button>
+      </div>
+      <div id="log" aria-live="polite"></div>
+    </aside>
+  </main>
+  <footer>Terrain: 🌲 forest +2 def, slow · ⛰ hill +1 def, +1 range for ranged · 🏰 fort +2 def, heals 4 · 🌊 water &amp; peaks block movement</footer>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
